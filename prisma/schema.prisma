@@ -1,0 +1,38 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model UsageRecord {
+  id            Int     @id @default(autoincrement())
+  sourceRow     Int     @unique
+  date          String
+  service       String
+  sourceService String
+  region        String
+  requests      Int
+  errors        Int
+  p95Ms         Int?
+  costCents     Int?
+
+  @@unique([date, service])
+  @@index([service, date])
+}
+
+model DataQualityIssue {
+  id            Int    @id @default(autoincrement())
+  sourceRow     Int
+  date          String
+  sourceService String
+  code          String
+  message       String
+  rawRecordJson String
+
+  @@unique([sourceRow, code])
+  @@index([date])
+}

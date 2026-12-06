@@ -22,6 +22,7 @@
 /prisma/*.db-journal
 /prisma/*.db-shm
 /prisma/*.db-wal
+/generated/prisma/
 
 # production
 /build
