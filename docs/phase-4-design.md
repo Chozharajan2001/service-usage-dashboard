@@ -34,7 +34,7 @@ The default view includes all services; filters refine the overview. The p95 hea
 - Keep the filter controls out of the permanent page flow. A compact `Filters` control opens an anchored popover on click, tap, or keyboard activation; hover alone never opens it.
 - Show the selected service and date range as chips beside the trigger. The service/date/search controls live inside the popover.
 - Close the popover with its Done button, Escape, or an outside click, and restore focus to the trigger after keyboard dismissal.
-- On narrow screens, allow the toolbar/chips to wrap and stack KPI summaries. Keep the service table readable with horizontal scrolling; avoid making the rest of the page wider than the viewport.
+- On narrow screens, allow the toolbar/chips to wrap, stack KPI summaries, and change the filter fields to one column below 520 px. Keep the service table readable with horizontal scrolling; avoid making the rest of the page wider than the viewport.
 
 ## Accessibility and states
 
