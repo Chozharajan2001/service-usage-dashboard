@@ -50,7 +50,7 @@ GET /api/usage supports service, inclusive from/to dates, and search across serv
 
 ## Engineering notes
 
-The design and implementation references are in docs/README.md. The dashboard uses shared demo review thresholds; service-specific SLOs and an issue-review workflow would be the next improvements.
+The technical architecture and data-handling decisions are documented in [docs/architecture.md](docs/architecture.md). The dashboard uses shared demo review thresholds; service-specific SLOs and an issue-review workflow would be the next improvements.
 
 I set the product direction, stack, data-handling approach, and UI decisions. Codex helped implement and review the code as I guided the work phase by phase.
 
