@@ -161,10 +161,14 @@ tbody tr:hover { filter: saturate(1.14) brightness(.985); }
 .row-watch td:first-child { box-shadow: inset 3px 0 #bd832e; }
 .row-healthy td:first-child { box-shadow: inset 3px 0 var(--good); }
 .numeric { text-align: right; font-family: var(--font-dm-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.service-name, .service-region, .service-reasons { display: block; }
+.service-name, .service-region { display: block; }
 .service-name { color: var(--ink); font-size: 13px; font-weight: 750; }
 .service-region { margin-top: 1px; color: #625d72; font-family: var(--font-manrope), sans-serif; font-size: 11px; }
-.service-reasons { max-width: 340px; margin-top: 4px; color: #625d72; font-family: var(--font-manrope), sans-serif; font-size: 11px; line-height: 1.4; white-space: normal; }
+.service-signals { margin-top: 5px; color: #625d72; font-family: var(--font-manrope), sans-serif; font-size: 11px; }
+.service-signals summary { width: fit-content; color: #5145a9; cursor: pointer; font-weight: 700; }
+.service-signals summary:hover { text-decoration: underline; }
+.service-signals ul { display: grid; gap: 3px; margin: 6px 0 2px; padding-left: 16px; line-height: 1.4; }
+.spend-incomplete { display: inline-block; margin-left: 4px; color: var(--watch); font-family: var(--font-manrope), sans-serif; font-size: 10px; font-weight: 700; }
 .metric-cell { min-width: 122px; }
 .metric-track { display: block; width: 82px; height: 4px; margin: 6px 0 0 auto; overflow: hidden; border-radius: 10px; background: #dedbe5; }
 .metric-track > span { display: block; height: 100%; border-radius: inherit; background: var(--good); }

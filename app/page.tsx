@@ -15,7 +15,7 @@ function formatCount(value: number) {
 }
 
 function formatMoney(cents: number | null) {
-  return cents === null ? "Not reported" : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(cents / 100);
+  return cents === null ? "Not reported" : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(cents / 100);
 }
 
 function formatDate(value: string | null) {
@@ -252,17 +252,17 @@ export default function Home() {
                 <tbody>{data.serviceSummaries.map(service => {
                   const status = statusFor(service);
                   return <tr key={service.service} className={`service-row row-${status.key}`}>
-                    <td><strong className="service-name">{service.service}</strong><span className="service-region">{regionByService.get(service.service) || "Region not reported"}</span>{service.attentionReasons.length > 0 && <span className="service-reasons">{service.attentionReasons.map(formatReason).join(" ")}</span>}</td>
+                    <td><strong className="service-name">{service.service}</strong><span className="service-region">{regionByService.get(service.service) || "Region not reported"}</span>{service.attentionReasons.length > 0 && <details className="service-signals"><summary>View {service.attentionReasons.length} {service.attentionReasons.length === 1 ? "signal" : "signals"}</summary><ul>{service.attentionReasons.map(reason => <li key={reason}>{formatReason(reason)}</li>)}</ul></details>}</td>
                     <td className="numeric">{formatCount(service.requests)}</td>
                     <td className="numeric metric-cell">{service.errorRate === null ? <span className="not-reported">Not reported</span> : <><span>{(service.errorRate * 100).toFixed(2)}%</span>{metricBar(service.errorRate, 0.012, "error")}</>}</td>
                     <td className="numeric metric-cell">{service.p95Ms === null ? <span className="not-reported">Not reported</span> : <><span>{service.p95Ms.toLocaleString("en-US")} ms</span>{metricBar(service.p95Ms, 1500, "latency")}</>}</td>
-                    <td className="numeric">{formatMoney(service.costCents)}</td>
+                    <td className="numeric">{formatMoney(service.costCents)}{!service.costComplete && <span className="spend-incomplete" title="At least one source cost is invalid or unavailable">partial</span>}</td>
                     <td><span className={`status-pill ${status.key}`}>{status.label}</span></td>
                   </tr>;
                 })}</tbody>
               </table>
             </div>
-            <div className="table-legend" aria-label="Table legend"><span><i className="legend-dot danger" />Attention</span><span><i className="legend-dot watch" />Watch</span><span><i className="legend-dot good" />Within limits</span><span className="legend-scale">Bars scale to 1.2% error · 1,500 ms p95</span></div>
+            <div className="table-legend" aria-label="Table legend"><span><i className="legend-dot danger" />Attention</span><span><i className="legend-dot watch" />Watch</span><span><i className="legend-dot good" />Within limits</span><span className="legend-scale">Bars scale to 1.2% error · 1,500 ms p95. Partial spend excludes invalid or missing source costs.</span></div>
           </> : <div className="table-loading" aria-label="Loading service breakdown"><span /><span /><span /><span /></div>}
         </section>
 

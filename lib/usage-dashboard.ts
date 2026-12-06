@@ -37,6 +37,7 @@ type ServiceSummary = {
   errors: number;
   errorRate: number | null;
   costCents: number | null;
+  costComplete: boolean;
   p95Ms: number | null;
   p95Date: string | null;
   attentionReasons: string[];
@@ -45,7 +46,7 @@ type ServiceSummary = {
 function summarizeService(service: string, rows: UsageMetricRow[]): ServiceSummary {
   const requests = rows.reduce((sum, row) => sum + row.requests, 0);
   const errors = rows.reduce((sum, row) => sum + row.errors, 0);
-  const costRows = rows.filter(row => row.costCents !== null);
+  const spend = summarizeSpend(rows);
   const p95Rows = rows.filter((row): row is UsageMetricRow & { p95Ms: number } => row.p95Ms !== null);
   const worstP95 = p95Rows.reduce<UsageMetricRow & { p95Ms: number } | null>(
     (worst, row) => !worst || row.p95Ms > worst.p95Ms ? row : worst,
@@ -57,10 +58,18 @@ function summarizeService(service: string, rows: UsageMetricRow[]): ServiceSumma
     requests,
     errors,
     errorRate: requests ? errors / requests : null,
-    costCents: costRows.length ? costRows.reduce((sum, row) => sum + row.costCents!, 0) : null,
+    ...spend,
     p95Ms: worstP95?.p95Ms ?? null,
     p95Date: worstP95?.date ?? null,
     attentionReasons: [],
+  };
+}
+
+function summarizeSpend(rows: UsageMetricRow[]) {
+  const knownRows = rows.filter((row): row is UsageMetricRow & { costCents: number } => row.costCents !== null);
+  return {
+    costCents: knownRows.length ? knownRows.reduce((sum, row) => sum + row.costCents, 0) : null,
+    costComplete: knownRows.length === rows.length,
   };
 }
 
@@ -113,7 +122,7 @@ export function buildUsageDashboard(rows: UsageMetricRow[], filters: UsageFilter
   const p95 = filtered.reduce<UsageMetricRow & { p95Ms: number } | null>((worst, row) =>
     row.p95Ms !== null && (!worst || row.p95Ms > worst.p95Ms) ? row as UsageMetricRow & { p95Ms: number } : worst,
   null);
-  const costRows = filtered.filter(row => row.costCents !== null);
+  const spend = summarizeSpend(filtered);
 
   return {
     filters,
@@ -128,7 +137,7 @@ export function buildUsageDashboard(rows: UsageMetricRow[], filters: UsageFilter
       p95Ms: p95?.p95Ms ?? null,
       p95Service: p95?.service ?? null,
       p95Date: p95?.date ?? null,
-      costCents: costRows.length ? costRows.reduce((sum, row) => sum + row.costCents!, 0) : null,
+      ...spend,
     },
     serviceSummaries: summaries.sort((a, b) => b.attentionReasons.length - a.attentionReasons.length || (b.errorRate ?? -1) - (a.errorRate ?? -1)),
     records: filtered,
