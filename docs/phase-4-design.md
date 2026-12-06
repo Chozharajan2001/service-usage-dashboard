@@ -1,6 +1,6 @@
 # Phase 4 — Dashboard design
 
-**Status: pending the user's overall design approval.** This document records the proposed visual system and page behavior for implementation. It is a Phase 4 design artifact only; do not begin the frontend implementation in Phase 5 until the user approves the sample and this direction.
+**Status: approved for implementation.** On 2026-12-06, the user authorized continuing into implementation after reviewing the dashboard sample and audit. This document records the agreed visual system and page behavior for Phase 5.
 
 ## Design direction
 
@@ -15,7 +15,7 @@
 1. Daily brief heading and data date.
 2. Compact filter toolbar with selected filters visible as chips and result count on one line where space allows.
 3. Three headline signals: services needing attention, request-weighted error rate, and highest valid daily p95 with its service/date.
-4. Primary attention callout with threshold and trend reasons; secondary watch note.
+4. Primary attention callout with threshold and trend reasons; a secondary note for another flagged service or a watch-only trend.
 5. Search daily p95 trend for the latest 14 data days, including the 500 ms reference threshold.
 6. Complete service table, sorted with attention items first, followed by the source-data quality note.
 
@@ -24,6 +24,7 @@ The default view includes all services; filters refine the overview. The p95 hea
 ## Color and data visualization
 
 - Tint table rows by status: soft red for attention, soft amber for watch, and very light green for within limits. Match each row with a colored status pill and a narrow leading edge.
+- Keep all service names, regions, values, and other table-row copy in dark ink on the pale status tints. Do not use white body text on tinted rows; status pills use a pale semantic fill with dark semantic text so row readability remains clear.
 - Add small proportional bars beneath error-rate and p95 values. Their reference scales are 0–1.2% and 0–1,500 ms; preserve the exact numeric values and show the scale in a legend.
 - Carry red attention accents into the attention KPI and primary alert. Use green on the overall error-rate summary and red on the high-p95 summary.
 - Use a circular 2-of-8 attention indicator and a 14-day p95 bar chart. Keep the actual chart values, date labels, and threshold visible; chart color follows the selected brand palette.
@@ -58,7 +59,7 @@ The audit used the user's 603 px-wide screenshot plus the current sample source.
 - **Medium — repeated attention total:** `2` appeared in both the ring center and `2 of 8`. The ring remains a part-to-whole visual, with the numeric total shown once.
 - **Medium — alert count obscured its evidence:** `4 signals` was derived from two threshold breaches and two worsening trends, but only the trend reasons were itemized and the limits were called “agreed.” The sample now says `2 breaches · 2 worsening trends` and shows the 1.00% error and 500 ms p95 limits explicitly.
 - **Medium — sample data looked live:** the green status dot suggested a live/healthy state beside a static sample. It is removed.
-- **Medium — filter scope and prototype behavior disagreed:** the popover intro omitted Search and helper copy claimed the dashboard updated, although this visual-only sample only opens/closes the panel. The intro now names all three filter types and the false update claim is removed. The real interaction is defined above; the sample's fields and results remain illustrative until Phase 5.
+- **Medium — filter scope and prototype behavior disagreed:** the popover intro omitted Search and helper copy claimed the dashboard updated, although this visual-only sample only opens/closes the panel. The intro now names all three filter types and the false update claim is removed. The real interaction is defined above; the implementation connects the fields to the API.
 - **Medium — table overflow could clip columns:** non-wrapping table columns sat in a wrapper that hid overflow above 760 px. The wrapper now scrolls horizontally only when needed at every width.
 - **Medium — sideways table scrolling was undiscoverable:** at 603 px, Spend and Status were beyond the visible columns with no swipe cue. A narrow-screen hint now calls out both columns.
 - **Medium — small labels and short controls:** table headers, region labels, legend, and footer used 10 px text; filter inputs and Done were 38/36 px high. Key supporting text is now 11–12 px and the primary controls are at least 44 px, with a visible keyboard focus ring.
@@ -70,11 +71,13 @@ Color semantics otherwise agree: red identifies attention, amber identifies watc
 
 Two apparent color/number conflicts are intentional and should stay labeled: the green 0.38% KPI is the request-weighted overall error rate, while Search's red 1.14% is a service-level breach; and 1,389 ms is repeated in the KPI, alert, and trend because each gives a different context (worst value, reason to act, and plotted peak). Do not remove the “overall” or `Search` labels when implementing.
 
+- **Medium - threshold severity contradicted itself:** the sample marked Reports as an amber watch even though its 1,032 ms p95 exceeds the shared 500 ms review limit; its 0.98% error rate remains below the 1.00% limit. Reports is now marked Attention in the callout and table, while its error-rate bar stays green and its p95 bar is red. The same rule applies in the live dashboard.
+
 ### Remaining design caveats
 
 - The visual sample does not yet depict loading, API error, no-results, or missing-metric states. The spec defines them: skeletons without fake zeroes; an error with Retry; an empty state that preserves filters and offers Clear; and `Not reported` for missing values.
 - `media-resize` at 0.83% remains green/within limits because the agreed hard error threshold is 1%. No near-limit warning threshold exists, so the design does not invent one; define it only if operations should be warned before the hard limit.
-- The sample's filter fields do not change the static metrics. Its visible values demonstrate layout; only popover open/close is wired. Phase 5 must connect the defined filter behavior to the API and keep chips/results in sync.
+- The sample's filter fields do not change the static metrics. Its visible values demonstrate layout; only popover open/close is wired. The implementation connects the defined filter behavior to the API and keeps chips/results in sync.
 
 ## Page-specific component scope
 
@@ -82,4 +85,4 @@ Filter popover and chips; three KPI summaries; attention and watch callouts; p95
 
 ## Git and approval gate
 
-This design spec is committed as a documentation-only Phase 4 artifact. The frontend page, styles, and client interactions remain unimplemented. After the user approves the sample and direction, Phase 5 can implement this spec and the approval/design decisions can be referenced in the implementation commit. The user's running checklist remains outside `TAKE_HOME` as requested.
+This design spec is committed as a Phase 4 artifact. The user approved proceeding to implementation on 2026-12-06. The user's running checklist remains outside `TAKE_HOME` as requested.

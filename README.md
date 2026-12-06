@@ -13,6 +13,12 @@ npm run dev
 
 `npm run dev` applies the checked-in database migration and seeds the data before starting Next.js. Open http://localhost:3000.
 
+## Dashboard
+
+The dashboard leads with services needing attention, request-weighted error rate, and the highest valid daily p95. A compact filter popover supports service, inclusive date range, and search by service or region. It pairs the issue explanation with a 14-day latency chart and a status-tinted table of all matching services. Table copy stays dark on pale status fills for legibility.
+
+Filter state resets on refresh. The sample is read-only and has no authentication; the API validates query inputs and returns generic errors for runtime failures.
+
 ## Database and data handling
 
 The original assessment JSON is preserved unchanged at `data/service-usage.json`. Prisma stores usable daily metrics in SQLite and records import problems in `DataQualityIssue` with the original row JSON and a reason.
@@ -47,3 +53,7 @@ The error rate is total errors divided by total requests. The p95 headline is th
 ## One thing I would change
 
 I would replace the shared alert limits with service-specific SLOs and add an explicit review path for unresolved source-data issues.
+
+## Development notes
+
+Codex helped inspect the supplied data, plan the phases, audit and refine the dashboard design, and implement the frontend. The implementation keeps the existing API/data logic and was checked against the agreed design decisions, including dark table text on status-tinted rows.
