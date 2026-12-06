@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-`npm run dev` applies the checked-in database migration and seeds the data before starting Next.js. Open http://localhost:3000.
+`npm run dev` applies the checked-in database migration and imports the sample JSON into SQLite before starting Next.js. Open http://localhost:3000. To use another port, run `npm run dev -- --port 3001`.
 
 ## Dashboard
 
@@ -37,6 +37,23 @@ To reapply the migration and repeat the import:
 ```sh
 npm run db:setup
 ```
+
+### How the database gets its data
+
+The source file `data/service-usage.json` is included in the repository. `npm run db:setup` runs the Prisma migration and then executes `prisma/seed.ts`. The seed validates and normalizes the JSON, then writes the accepted usage rows and data-quality issues to SQLite in one transaction. No user action in the dashboard is needed to load the data.
+
+Both local development and production startup run this setup automatically: `npm run dev` uses the `predev` lifecycle script, and `npm start` uses `prestart`. The seed replaces the sample rows on every startup. That is intentional for this read-only take-home dataset; do not use this startup seeding pattern for a database containing user-created or production data.
+
+### Public deployment (Render example)
+
+SQLite is a file, so deploy this app to a Node.js host that provides persistent disk storage. A serverless host with only temporary storage can lose the database file or fail to create it. Render requires a paid web service for an attached persistent disk. For a Render web service, use:
+
+- **Build command:** `npm ci && npm run build`
+- **Start command:** `npm start`
+- **Persistent disk mount:** `/var/data`
+- **Environment variable:** `DATABASE_URL=file:/var/data/usage-dashboard.db`
+
+The `prestart` script runs `npm run db:setup` before Next.js starts, so the JSON is inserted into the mounted SQLite database before the API serves requests. Keep the disk attached across deploys. Do not put database initialization in Render's pre-deploy command: that command runs on a separate instance and cannot write to the service's mounted disk. See [Render's persistent disk guide](https://render.com/docs/disks) and [deploy command guide](https://render.com/docs/deploys).
 
 ## Usage API
 

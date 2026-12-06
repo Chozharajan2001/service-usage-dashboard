@@ -6,6 +6,7 @@
   "scripts": {
     "postinstall": "prisma generate",
     "predev": "npm run db:setup",
+    "prestart": "npm run db:setup",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

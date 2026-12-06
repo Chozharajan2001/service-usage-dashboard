@@ -14,6 +14,7 @@
 - **Muted text contrast:** Darken the muted token to `#696579` so it reaches at least 4.95:1 on the lilac top bar (and 5.23:1 or better on the other main surfaces), clearing WCAG AA for normal text.
 - **Visualization:** Draw the 14-day daily-p95 series with inline SVG and no chart dependency. Keep one brand color for the series and use the red dashed 500 ms threshold for the review boundary; do not encode unapproved near-limit thresholds into bar colors.
 - **States:** Show skeletons during the first load, a retryable message after API errors, a filter-preserving empty state, and `Not reported` for null metrics. Keep the source-quality issue visible below the table.
+- **Database startup:** `predev` and `prestart` both run `npm run db:setup` before Next.js starts. The seed imports the checked-in JSON into SQLite, so local and production starts show populated data without a dashboard action. This is safe here because the assessment dataset is read-only and the seed deliberately replaces its rows at each start.
 
 ## Verification recorded
 
@@ -30,6 +31,7 @@
 - Per-service alert explanations use a native `<details>` disclosure in the first table column. Status and headline metrics remain visible while the longer error and trend explanations are collapsed by default.
 - Final verification after these changes: `npm test` passed all seven tests; `npm run lint` and `npm run build` both exited successfully. The user ran the test suite; Codex ran lint and production build.
 - The final implementation was committed as `e5fd273` and pushed to the public `main` branch.
+- Public deployment notes use a persistent SQLite disk and run initialization in the service start lifecycle; a separate pre-deploy command would not populate the mounted disk on Render.
 
 - Filter state is local to the page and resets on refresh; a shareable URL is a reasonable follow-up if time allows.
 - The 239-row local dataset does not need authentication, caching, Redis, or rate limiting. The API still returns generic errors and logs server-side failures.
