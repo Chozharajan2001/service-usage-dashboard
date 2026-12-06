@@ -12,7 +12,7 @@
     "lint": "eslint",
     "db:setup": "prisma migrate deploy && prisma db seed",
     "db:seed": "prisma db seed",
-    "test": "npm run db:setup && tsx --test tests/usage-import.test.ts tests/database.test.ts"
+    "test": "npm run db:setup && tsx --test tests/usage-import.test.ts tests/database.test.ts tests/usage-dashboard.test.ts"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.10.1",
