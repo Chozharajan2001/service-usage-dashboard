@@ -36,7 +36,7 @@ The default view includes all services; filters refine the overview. The p95 hea
 - Apply service/date changes when the date range is valid; debounce search before requesting results. Keep the last valid results visible while an invalid range is corrected.
 - Mirror applied, non-default criteria in removable chips. Offer a clear-all action only when a non-default filter is active; the default service/date context is labeled as the current view.
 - Close the popover with Done, Escape, or an outside click, and restore focus to the trigger after keyboard dismissal. Done closes the panel; field changes are applied through the filter behavior above.
-- On narrow screens, allow the toolbar/chips to wrap, stack KPI summaries, and change the filter fields to one column below 520 px. Keep the service table readable with horizontal scrolling; avoid making the rest of the page wider than the viewport.
+- On narrow screens, allow the toolbar/chips to wrap, stack KPI summaries, and change the filter fields to one column below 520 px. Keep horizontal scrolling confined to the service table and show a cue that Spend and Status are off-screen; avoid making the rest of the page wider than the viewport.
 
 ## Accessibility and states
 
@@ -60,6 +60,7 @@ The audit used the user's 603 px-wide screenshot plus the current sample source.
 - **Medium — sample data looked live:** the green status dot suggested a live/healthy state beside a static sample. It is removed.
 - **Medium — filter scope and prototype behavior disagreed:** the popover intro omitted Search and helper copy claimed the dashboard updated, although this visual-only sample only opens/closes the panel. The intro now names all three filter types and the false update claim is removed. The real interaction is defined above; the sample's fields and results remain illustrative until Phase 5.
 - **Medium — table overflow could clip columns:** non-wrapping table columns sat in a wrapper that hid overflow above 760 px. The wrapper now scrolls horizontally only when needed at every width.
+- **Medium — sideways table scrolling was undiscoverable:** at 603 px, Spend and Status were beyond the visible columns with no swipe cue. A narrow-screen hint now calls out both columns.
 - **Medium — small labels and short controls:** table headers, region labels, legend, and footer used 10 px text; filter inputs and Done were 38/36 px high. Key supporting text is now 11–12 px and the primary controls are at least 44 px, with a visible keyboard focus ring.
 - **Medium — default filter looked selected:** the `All services` chip had the brand-selected fill even though it was the default. Context chips are now neutral; the brand fill is reserved for non-default active filters.
 - **Low — typography choice labels hid a font role:** the default picker name omitted Manrope even though it was the body face. The labels now spell out display/body/metric roles.
