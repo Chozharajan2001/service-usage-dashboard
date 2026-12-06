@@ -43,6 +43,10 @@ The default view includes all services; filters refine the overview. The p95 hea
 - Preserve loading, API error, empty-filter, and missing-metric states in the implementation.
 - Keep coarse-pointer targets at least 44 px where practical.
 
+### Contrast check
+
+A WCAG relative-luminance calculation on the sample's text/background pairs gives at least 4.97:1 for brand and muted text across all three palette options. Status-pill text is at least 4.86:1 (amber; red is 5.00:1 and green is 6.14:1). These pairs clear the 4.5:1 AA target for normal text. This checks the chosen color pairs, not every rendered UI state; recheck the implementation if tokens or surfaces change.
+
 ## Page-specific component scope
 
 Filter popover and chips; three KPI summaries; attention and watch callouts; p95 trend chart; semantic service table with status pills and metric bars; source-quality note; loading, error, empty, and missing-value treatments. Use native controls and small reusable pieces only.
