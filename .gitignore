@@ -17,6 +17,12 @@
 /.next/
 /out/
 
+# local SQLite databases
+/prisma/*.db
+/prisma/*.db-journal
+/prisma/*.db-shm
+/prisma/*.db-wal
+
 # production
 /build
 
