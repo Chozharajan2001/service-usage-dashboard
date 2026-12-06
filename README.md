@@ -32,6 +32,12 @@ To reapply the migration and repeat the import:
 npm run db:setup
 ```
 
+## Usage API
+
+`GET /api/usage` returns available services, the selected date range, dashboard summaries, ranked service summaries with attention reasons, and matching daily records. Optional query parameters are `service`, inclusive `from` and `to` dates (`YYYY-MM-DD`), and case-insensitive `search` over service and region. Invalid dates, ranges, services, duplicate parameters, or unknown parameters return `400`; a valid filter with no matching rows returns an empty result.
+
+The error rate is total errors divided by total requests. The p95 headline is the maximum valid **daily** p95 in the selected data, with its service and date; it is not a combined percentile. Missing p95 and cost remain unknown. Attention flags use the documented shared thresholds and compare the latest seven available dates with the preceding seven when both windows exist.
+
 ## Checks
 
 - `npm test` — initializes the sample database and runs import and database checks.
