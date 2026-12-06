@@ -1,6 +1,6 @@
 # Phase 5 — Frontend implementation
 
-**Status:** Implemented; Phase 6 verification is underway.
+**Status:** Implemented and verified on 2026-12-06.
 
 ## Implementation decisions
 
@@ -25,6 +25,11 @@
 - Browser console review returned no errors or warnings.
 
 ## Known limitations
+
+- Spend summaries expose both the known amount and a completeness flag. When any selected source row has an unknown or excluded cost, the service-table amount is labeled `partial`; invalid cost is not treated as zero or hidden inside a complete-looking total.
+- Per-service alert explanations use a native `<details>` disclosure in the first table column. Status and headline metrics remain visible while the longer error and trend explanations are collapsed by default.
+- Final verification after these changes: `npm test` passed all seven tests; `npm run lint` and `npm run build` both exited successfully. The user ran the test suite; Codex ran lint and production build.
+- The final implementation was committed as `e5fd273` and pushed to the public `main` branch.
 
 - Filter state is local to the page and resets on refresh; a shareable URL is a reasonable follow-up if time allows.
 - The 239-row local dataset does not need authentication, caching, Redis, or rate limiting. The API still returns generic errors and logs server-side failures.

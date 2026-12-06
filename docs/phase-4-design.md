@@ -81,7 +81,7 @@ Two apparent color/number conflicts are intentional and should stay labeled: the
 
 ## Page-specific component scope
 
-Filter popover and chips; three KPI summaries; attention and watch callouts; p95 trend chart; semantic service table with status pills and metric bars; source-quality note; loading, error, empty, and missing-value treatments. Use native controls and small reusable pieces only.
+Filter popover and chips; three KPI summaries; attention and watch callouts; p95 trend chart; semantic service table with status pills and metric bars; collapsed per-service signal disclosures; source-quality note; loading, error, empty, and missing-value treatments. Use native controls and small reusable pieces only.
 
 ## Git and approval gate
 
